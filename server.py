@@ -3,13 +3,13 @@ import cv2
 import numpy as np
 
 def start_server():
-    # 1. Настройка сокета
+
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server_socket.bind(('localhost', 12345))
     server_socket.listen(1)
     print("Сервер запущен. Ожидание подключения клиента...")
     
-    # 2. Инициализация захвата видео с камеры (0 - основная камера)
+
     cap = cv2.VideoCapture(0)
     
     while True:
@@ -23,7 +23,7 @@ def start_server():
                     print("Не удалось получить кадр с камеры.")
                     break
                 
-                # 3. Сжатие: кодирование кадра в JPEG с качеством 80% для оптимизации трафика
+
                 encode_param = [int(cv2.IMWRITE_JPEG_QUALITY), 80]
                 result, img_encoded = cv2.imencode('.jpg', frame, encode_param)
                 if not result:
@@ -31,7 +31,7 @@ def start_server():
                 
                 data = img_encoded.tobytes()
                 
-                # 4. Отправка: сначала размер данных (4 байта), затем сами данные
+
                 client_socket.sendall(len(data).to_bytes(4, 'big') + data)
                 
         except ConnectionResetError:
