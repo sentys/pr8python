@@ -17,7 +17,7 @@ def start_client():
             time.sleep(2)
 
     data = b''
-    payload_size = 4 # Размер заголовка с длиной сообщения
+    payload_size = 4
     
     while True:
         try:
