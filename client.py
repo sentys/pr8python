@@ -46,7 +46,7 @@ def start_client():
                 break
                 
             frame_data = data[:msg_size]
-            data = data[msg_size:] # Остаток данных для следующего кадра
+            data = data[msg_size:] 
             
 
             img_array = np.frombuffer(frame_data, dtype=np.uint8)
